@@ -4,6 +4,7 @@
             [taoensso.timbre :as log]))
 
 (def ^:const fifteen-minutes (* 15 60))
+(def ^:const links-file "resources/json/links.json")
 
 (defn fetch
   []
@@ -11,7 +12,7 @@
     (->> (http/get "https://data.cityofnewyork.us/resource/n6c5-95xh.json"
                    {:query-params {:$limit 3000}})
          :body
-         (spit "resources/json/links.json"))
+         (spit links-file))
     (log/info "Successfully fetched links data")
     (catch Exception e
       (log/error "Failed to fetch updated data"

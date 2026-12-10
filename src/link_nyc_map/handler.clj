@@ -1,5 +1,6 @@
 (ns link-nyc-map.handler
-  (:require [compojure.core :refer :all]
+  (:require [clojure.java.io :as io]
+            [compojure.core :refer :all]
             [compojure.route :as route]
             [link-nyc-map.fetch-data :as fetch-data]
             [ring.middleware.defaults :refer [wrap-defaults site-defaults]]
@@ -13,6 +14,7 @@
 (defn- create-app
   []
   (log/info "Fetching initial data")
+  (io/make-parents fetch-data/links-file)
   (fetch-data/fetch)
   (log/info "Finished fetching data. Starting app.")
   (wrap-defaults app-routes site-defaults))
